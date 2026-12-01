@@ -185,6 +185,8 @@ def scan(repo, reader, full=True):
             ident = ('email', raw['email'].strip().casefold())
         else:
             ident = None
+        if login.casfold() == 'lusiadas-craft':
+            ident = None
         if ident:
             result['authors'][ident] = login
         result['commits'][c['sha']] = (date(c['commit']['committer']['date']), ident)
