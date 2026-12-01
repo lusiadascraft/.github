@@ -2,6 +2,7 @@ import base64
 import collections
 import datetime as dt
 import html
+import hashlib
 import json
 import os
 import pathlib
@@ -56,33 +57,108 @@ def fmt(n):
 def safe(s):
     return html.escape(str(s), quote=False).replace('|', '&#124;').replace('\n', ' ').replace('\r', ' ').replace('[', '&#91;').replace(']', '&#93;').replace('`', '&#96;').replace('*', '&#42;').replace('_', '&#95;').replace('\\', '&#92;').replace('@', '&#64;')
 
+def esc(value):
+    return html.escape(str(value), quote=True)
+
+
+def svg_start(width, height, label):
+    return [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{esc(label)}">',
+            f'<rect x="0.5" y="0.5" width="{width-1}" height="{height-1}" rx="12" fill="#0d1117" stroke="#30363d"/>',
+            '<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">']
+
+
+def svg_end(parts):
+    return '\n'.join(parts + ['</g></svg>']) + '\n'
+
+
 def graph(days, today):
-    start = today - dt.timedelta(days=364)
-    start -= dt.timedelta(days=start.weekday())
-    colors = ['#dbe1e8', '#9be9a8', '#40c463', '#30a14e', '#216e39']
+    first = today - dt.timedelta(days=364)
+    start = first - dt.timedelta(days=first.weekday())
+    colors = ['#21262d', '#0e4429', '#006d32', '#26a641', '#39d353']
     positive = sorted(v for v in days.values() if v > 0)
-    thresholds = [positive[(len(positive)-1)*i//4] for i in (1, 2, 3)] if positive else [1, 2, 3]
-    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="750" height="155" viewBox="0 0 750 155" role="img" aria-label="Atividade de desenvolvimento nos últimos 365 dias">', '<rect width="750" height="155" rx="8" fill="#f6f8fa"/>', '<g font-family="Arial,sans-serif" font-size="11" fill="#57606a">']
+    maximum = max(positive, default=1)
+    parts = svg_start(840, 201, 'Atividade de desenvolvimento nos últimos 365 dias')
+    parts += [f'<text x="22" y="30" font-size="16" font-weight="600" fill="#e6edf3">{fmt(sum(days.values()))} commits nos últimos 365 dias</text>',
+              '<text x="818" y="30" text-anchor="end" font-size="11" fill="#8b949e">Histórico de desenvolvimento</text>',
+              '<g font-size="11" fill="#8b949e">']
     months = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez']
     for i, label in [(0,'Seg'),(2,'Qua'),(4,'Sex')]:
-        parts.append(f'<text x="8" y="{38+i*13}">{label}</text>')
-    last_month = None
+        parts.append(f'<text x="18" y="{74+i*14}">{label}</text>')
     for i in range((today-start).days+1):
         day = start + dt.timedelta(days=i)
-        x, y = 40+(i//7)*13, 28+(i%7)*13
-        if day < today - dt.timedelta(days=364):
+        if day < first:
             continue
-        if day.month != last_month and (i % 7 == 0 or i == 0 or last_month is None):
-            parts.append(f'<text x="{x}" y="19">{months[day.month-1]}</text>')
-            last_month = day.month
+        x, y = 52+(i//7)*14, 63+(i%7)*14
+        if day == first or (i % 7 == 0 and day.day <= 7 and (day-first).days >= 20):
+            parts.append(f'<text x="{x}" y="54">{months[day.month-1]}</text>')
         n = days.get(day, 0)
-        level = 0 if n == 0 else 1 + sum(n > t for t in thresholds)
-        parts.append(f'<rect x="{x}" y="{y}" width="10" height="10" rx="2" fill="{colors[level]}"><title>{day.isoformat()}: {n} commits</title></rect>')
-    parts.append('<text x="542" y="141">Menos</text>')
+        level = 0 if n == 0 else min(4, 1 + (n-1)*4//maximum)
+        parts.append(f'<rect x="{x}" y="{y}" width="11" height="11" rx="2" fill="{colors[level]}"><title>{day.isoformat()}: {n} commits</title></rect>')
+    parts.append('<text x="22" y="181">Cada quadrado representa um dia.</text>')
+    parts.append('<text x="655" y="181">Menos</text>')
     for i, c in enumerate(colors):
-        parts.append(f'<rect x="585" y="131" width="10" height="10" rx="2" fill="{c}" transform="translate({i*13} 0)"/>')
-    parts.append('<text x="653" y="141">Mais</text></g></svg>')
-    return '\n'.join(parts) + '\n'
+        parts.append(f'<rect x="{698+i*14}" y="171" width="11" height="11" rx="2" fill="{c}"/>')
+    parts.append('<text x="774" y="181">Mais</text></g>')
+    return svg_end(parts)
+
+
+LANG_COLORS = {'Java':'#b07219','Kotlin':'#A97BFF','Python':'#3572A5','JavaScript':'#f1e05a',
+    'TypeScript':'#3178c6','HTML':'#e34c26','CSS':'#563d7c','Shell':'#89e051','Go':'#00ADD8',
+    'Rust':'#dea584','C':'#555555','C++':'#f34b7d','C#':'#178600','Lua':'#7b83eb',
+    'PHP':'#777bb4','Ruby':'#701516','Dockerfile':'#384d54','Swift':'#F05138', 'Vue':'#41b883',
+    'YAML':'#cb171e','PowerShell':'#5391fe','Batchfile':'#C1F12E','SCSS':'#c6538c', 'Assembly':'#6E4C13'}
+
+
+def language_graph(languages):
+    items = [(k,v) for k,v in languages.most_common() if v > 0]
+    total = sum(v for _,v in items)
+    height = 98 + 29*((len(items)+2)//3 or 1)
+    parts = svg_start(840, height, 'Distribuição das linguagens de programação')
+    if not total:
+        parts.append('<text x="24" y="45" font-size="14" fill="#8b949e">Sem dados disponíveis.</text>')
+        return svg_end(parts)
+    parts += [f'<text x="24" y="29" fill="#8b949e" font-size="12">{len(items)} linguagens</text>',
+              '<defs><clipPath id="bar"><rect x="24" y="43" width="792" height="15" rx="7.5"/></clipPath></defs>',
+              '<g clip-path="url(#bar)">']
+    palette = ['#58a6ff','#f778ba','#56d364','#d29922','#a5d6ff','#ffa657','#d2a8ff','#79c0ff']
+    used = set(LANG_COLORS.values())
+    assigned = []
+    for i,(lang,size) in enumerate(items):
+        color = LANG_COLORS.get(lang)
+        if color is None:
+            color = next((c for c in palette if c not in used), None)
+            if color is None:
+                color = f'hsl({(i*137)%360},65%,65%)'
+            used.add(color)
+        assigned.append((lang,size,color))
+    offset = 0
+    for lang,size,color in assigned:
+        x = 24 + 792*offset/total
+        offset += size
+        end = 24 + 792*offset/total
+        parts.append(f'<rect x="{x:.5f}" y="43" width="{end-x:.5f}" height="15" fill="{color}"><title>{esc(lang)}: {size/total*100:.2f}%</title></rect>')
+    parts.append('</g>')
+    for i,(lang,size,color) in enumerate(assigned):
+        x = 24 + (i%3)*264
+        y = 85 + (i//3)*29
+        percent = f'{size/total*100:.1f}'.replace('.', ',') if size/total >= .001 else '&lt;0,1'
+        name = lang if len(lang)<=23 else lang[:22]+'…'
+        parts += [f'<circle cx="{x+5}" cy="{y-4}" r="5" fill="{color}"/>',
+                  f'<text x="{x+17}" y="{y}" font-size="12" font-weight="600" fill="#e6edf3">{esc(name)}<title>{esc(lang)}</title></text>',
+                  f'<text x="{x+245}" y="{y}" text-anchor="end" font-size="12" fill="#8b949e">{percent}%</text>']
+    return svg_end(parts)
+
+
+def metrics_graph(metrics):
+    parts = svg_start(840, 208, '; '.join(f'{label}: {fmt(value)}' for label,value in metrics))
+    for i,(label,value) in enumerate(metrics):
+        x,y = 16+(i%4)*204,16+(i//4)*94
+        parts += [f'<rect x="{x}" y="{y}" width="196" height="82" rx="9" fill="#161b22" stroke="#30363d"/>',
+                  f'<rect x="{x+12}" y="{y+14}" width="3" height="14" rx="1.5" fill="#58a6ff"/>',
+                  f'<text x="{x+22}" y="{y+25}" font-size="11" fill="#8b949e">{esc(label)}</text>',
+                  f'<text x="{x+13}" y="{y+61}" font-size="25" font-weight="700" fill="#e6edf3">{fmt(value)}</text>']
+    return svg_end(parts)
+
 
 def scan(repo, reader, full=True):
     """Histórico alcançável a partir do ramo principal, fixado no SHA inicial."""
@@ -115,8 +191,34 @@ def scan(repo, reader, full=True):
     return result
 
 
+def physical_lines(data):
+    """Conta linhas físicas em texto, incluindo comentários e linhas vazias."""
+    if data.startswith((b'\xff\xfe\x00\x00', b'\x00\x00\xfe\xff')):
+        encoding = 'utf-32'
+    elif data.startswith((b'\xff\xfe', b'\xfe\xff')):
+        encoding = 'utf-16'
+    else:
+        if b'\x00' in data:
+            return 0
+        encoding = 'utf-8-sig'
+    try:
+        value = data.decode(encoding)
+    except UnicodeError:
+        if encoding != 'utf-8-sig':
+            return 0
+        # Suporte a ficheiros de texto em encodings ocidentais antigos.
+        try:
+            value = data.decode('cp1252')
+        except UnicodeError:
+            return 0
+    if any(ord(c)<32 and c not in '\t\n\r\f' or 127 <= ord(c) <= 159 for c in value):
+        return 0
+    value = value.replace('\r\n','\n').replace('\r','\n')
+    return value.count('\n') + int(bool(value) and not value.endswith('\n'))
+
+
 def count_code(repo, sha, token):
-    """Conta linhas físicas de código na revisão exata, sem executar código do projeto."""
+    """Conta todos os ficheiros de texto versionados na revisão, sem checkout."""
     if sha is None:
         return 0
     if not re.fullmatch(r'[0-9a-f]{40}', sha):
@@ -140,31 +242,51 @@ def count_code(repo, sha, token):
         run(['git', 'init', '--quiet'], tmp)
         run(['git', 'fetch', '--quiet', '--depth=1', '--no-tags',
              'https://github.com/' + repo['full_name'] + '.git', sha], tmp, fetch_env)
-        run(['git', '-c', 'core.hooksPath=' + os.devnull, 'checkout', '--quiet', '--detach', 'FETCH_HEAD'], tmp)
-        report = json.loads(run(['cloc', '--vcs=git', '--json', '--quiet', '--skip-uniqueness',
-                                 '--exclude-dir=vendor,node_modules,dist,build,target,.gradle'], tmp))
-        # cloc pode não produzir SUM quando não existem ficheiros reconhecidos.
-        return int(report.get('SUM', {}).get('code', 0))
+        entries = run(['git', 'ls-tree', '-r', '-z', 'FETCH_HEAD'], tmp)
+        blobs = collections.Counter()
+        for entry in entries.split(b'\x00'):
+            if not entry:
+                continue
+            mode, kind, oid = entry.split(b'\t',1)[0].split()
+            if kind == b'blob' and mode in (b'100644', b'100755'):
+                blobs[oid] += 1
+        if not blobs:
+            return 0
+        total = 0
+        # Ficheiros com o mesmo conteúdo contam uma vez por caminho.
+        # Só SHA internos são enviados ao Git; nenhum nome é registado.
+        with tempfile.TemporaryFile() as batch:
+            for oid in blobs:
+                batch.write(oid+b'\n')
+            batch.seek(0)
+            with subprocess.Popen(['git','cat-file','--batch'], cwd=tmp, env=env,
+                                  stdin=batch, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as proc:
+                try:
+                    for oid, copies in blobs.items():
+                        header = proc.stdout.readline().split()
+                        if len(header)!=3 or header[0]!=oid or header[1]!=b'blob':
+                            raise ValueError('Objeto Git inválido')
+                        size = int(header[2])
+                        data = proc.stdout.read(size)
+                        if len(data)!=size or proc.stdout.read(1)!=b'\n':
+                            raise ValueError('Objeto Git incompleto')
+                        total += physical_lines(data)*copies
+                    if proc.wait(timeout=240):
+                        raise ValueError('Falha ao ler objetos Git')
+                finally:
+                    if proc.poll() is None:
+                        proc.kill()
+        return total
 
 
-def contributor_text(repo, result, private):
+def contributor_text(repo, result):
     authors = result['authors']
-    settings = private.get(repo['name'], {}) if repo['private'] else {}
-    permitted = settings.get('contribuidores', [])
-    names = sorted({login for login in authors.values() if login and (
-        not repo['private'] or permitted == '*' or login.casefold() in {v.casefold() for v in permitted}
-    )}, key=str.casefold)
-    # Links explícitos, sem menções que possam gerar notificações.
+    names = sorted({login for login in authors.values() if login}, key=str.casefold)
     links = [f'[{safe(n)}](https://github.com/{urllib.parse.quote(n, safe="-")})' if not n.endswith('[bot]') else safe(n) for n in names]
-    hidden = len(authors) - len(names)
-    detail = ', '.join(links)
-    if hidden > 0:
-        text = f'{hidden} não identificado(s) publicamente'
-        detail = f'{detail}; {text}' if detail else text
-    return f'**{fmt(len(authors))}**' + (f' ({detail})' if detail else '')
+    return f'**{fmt(len(authors))}**' + (' · ' + ', '.join(links) if links else '')
 
 
-def build(cfg, private, reader, now):
+def build(cfg, reader, now):
     org = 'lusiadascraft'
     today = now.date()
     cutoff = now - dt.timedelta(days=30)
@@ -196,19 +318,24 @@ def build(cfg, private, reader, now):
     recent_count = sum(cutoff <= stamp <= now for stamp, _ in commits.values())
     active = sum(cutoff <= t <= now for t, r, _ in latest if not r['fork'])
     private_count = sum(r['private'] for r in repos)
+    metrics = [('Repositórios', len(repos)), ('Públicos', len(repos)-private_count),
+               ('Privados', private_count), ('Total de commits', len(commits)),
+               ('Commits nos últimos 30 dias', recent_count), ('Projetos ativos', active),
+               ('Contribuidores', len(authors)), ('Linhas totais', sum(lines.values()))]
+    asset = 'https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/'
+    activity_svg, languages_svg, metrics_svg = graph(daily, today), language_graph(languages), metrics_graph(metrics)
+    def image_url(name, svg):
+        return asset + name + '?v=' + hashlib.sha256(svg.encode()).hexdigest()[:12]
+    alt = ' · '.join(f'{label}: {fmt(value)}' for label,value in metrics)
     md = ['<!-- Ficheiro gerado automaticamente. -->', '',
           '## Sobre nós', '', cfg['sobre'], '',
           '## O nosso desenvolvimento', '',
-          '| Repositórios | Públicos | Privados |', '| :---: | :---: | :---: |',
-          f'| **{fmt(len(repos))}** | **{fmt(len(repos)-private_count)}** | **{fmt(private_count)}** |', '',
-          '| Total de commits | Commits nos últimos 30 dias | Projetos ativos | Contribuidores | Linhas de código |',
-          '| :---: | :---: | :---: | :---: | :---: |',
-          f'| **{fmt(len(commits))}** | **{fmt(recent_count)}** | **{fmt(active)}** | **{fmt(len(authors))}** | **{fmt(sum(lines.values()))}** |', '',
+          f'![{alt}]({image_url("estatisticas.svg", metrics_svg)})', '',
           '## Atividade de desenvolvimento', '',
-          '![Atividade de desenvolvimento nos últimos 365 dias](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/atividade.svg)', '',
+          f'![Atividade de desenvolvimento nos últimos 365 dias]({image_url("atividade.svg", activity_svg)})', '',
           '## Projetos atualizados recentemente', '',
-          '| Projeto | Visibilidade | Último commit (UTC) | Total de commits | Linhas de código | Contribuidores |',
-          '| --- | --- | --- | ---: | ---: | --- |']
+          '| Projeto | Último commit (UTC) | Total de commits | Linhas totais | Contribuidores |',
+          '| :--- | :---: | ---: | ---: | :--- |']
     for i, (stamp, r, result) in enumerate(latest[:3], 1):
         if r['fork']:
             result = scan(r, reader)
@@ -216,27 +343,16 @@ def build(cfg, private, reader, now):
                 raise ValueError('Histórico alterado durante a recolha')
             stamp = result['stamp']
             lines[r['name']] = count_code(r, result['sha'], reader)
-        if r['private']:
-            name = safe(private.get(r['name'], {}).get('nome', f'Projeto privado {i}'))
-        else:
-            name = f'[{safe(r["name"])}](https://github.com/{org}/{urllib.parse.quote(r["name"], safe="")})'
+        name = safe(r['name']) if r['private'] else f'[{safe(r["name"])}](https://github.com/{org}/{urllib.parse.quote(r["name"], safe="")})'
         if r['fork']:
             name += ' (fork)'
-        md.append(f'| {name} | {"Privado" if r["private"] else "Público"} | {stamp:%d/%m/%Y %H:%M} | {fmt(len(result["commits"]))} | {fmt(lines[r["name"]])} | {contributor_text(r, result, private)} |')
+        md.append(f'| **{name}** | {stamp:%d/%m/%Y %H:%M} | {fmt(len(result["commits"]))} | {fmt(lines[r["name"]])} | {contributor_text(r, result)} |')
     if not latest:
-        md.append('| Sem atividade disponível | — | — | — | — | — |')
-    md += ['', '## Linguagens de programação', '']
-    total = sum(languages.values())
-    if total:
-        md += ['| Linguagem | Percentagem |', '| --- | ---: |']
-        for lang, size in languages.most_common():
-            percentage = f'{size/total*100:.1f}'.replace('.', ',')
-            md.append(f'| {safe(lang)} | {percentage}% |')
-    else:
-        md.append('Sem dados disponíveis.')
-    md += ['', '## Ligações', '', '[Website](https://lusiadascraft.com) · [GitHub](https://github.com/lusiadascraft)', '', '---', '',
-           'Estatísticas dos repositórios autorizados, públicos e privados, não arquivados. Totais globais sem forks e sem commits repetidos. Histórico do ramo principal; os totais por fork incluem o histórico herdado. Projetos ativos: último commit nos últimos 30 dias. Contribuidores: autores identificáveis (incluindo contas de automação); os nomes privados só aparecem quando autorizados. Linhas de código: soma das linhas reconhecidas pelo cloc na versão atual do ramo principal, sem comentários nem linhas em branco; exclui as pastas vendor, node_modules, dist, build, target e .gradle. Não inclui forks no total global. Linguagens calculadas por bytes de código. Atualização automática a cada hora.', '']
-    return '\n'.join(md), graph(daily, today)
+        md.append('| Sem atividade disponível | — | — | — | — |')
+    md += ['', '## Linguagens de programação', '',
+           f'![Distribuição das linguagens de programação]({image_url("linguagens.svg", languages_svg)})', '',
+           '## Ligações', '', '[Website](https://lusiadascraft.com) · [GitHub](https://github.com/lusiadascraft)', '']
+    return '\n'.join(md), activity_svg, languages_svg, metrics_svg
 
 
 def main():
@@ -244,18 +360,10 @@ def main():
     reader = os.environ.get('TOKEN_LEITURA', '')
     if not reader:
         raise ValueError('Token em falta')
-    private = json.loads(os.environ.get('PROJETOS_PRIVADOS') or '{}')
-    if not isinstance(private, dict):
-        raise ValueError('Configuração privada inválida')
-    for entry in private.values():
-        if not isinstance(entry, dict) or not isinstance(entry.get('nome', ''), str):
-            raise ValueError('Configuração privada inválida')
-        allowed = entry.get('contribuidores', [])
-        if allowed != '*' and (not isinstance(allowed, list) or not all(isinstance(v, str) for v in allowed)):
-            raise ValueError('Configuração de contribuidores inválida')
-    md, svg = build(cfg, private, reader, dt.datetime.now(UTC))
-    (ROOT/'profile'/'README.md').write_text(md, encoding='utf-8')
-    (ROOT/'profile'/'atividade.svg').write_text(svg, encoding='utf-8')
+    md, activity, langs, metrics = build(cfg, reader, dt.datetime.now(UTC))
+    for name, content in [('README.md', md), ('atividade.svg', activity),
+                          ('linguagens.svg', langs), ('estatisticas.svg', metrics)]:
+        (ROOT/'profile'/name).write_text(content, encoding='utf-8')
     print('Estatísticas geradas com sucesso.')
 
 
