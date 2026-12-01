@@ -376,6 +376,9 @@ if __name__ == '__main__':
         print(f'Erro da API do GitHub: HTTP {error.code}. Verifica o acesso e os limites da API.', file=sys.stderr)
         sys.exit(1)
     except Exception:
-        # Não imprimir URLs, respostas da API, dados privados ou segredos.
-        print('Não foi possível gerar as estatísticas. Verifica a configuração, o token e a ligação.', file=sys.stderr)
+        import traceback
+        print(f'Erro: {type(error).__name__}', file=sys.stderr)
+        for frame in traceback.extract_tb(error.__traceback__):
+            print(f'{frame.name} | Linha {frame.lineno}', file=sys.stderr)
+
         sys.exit(1)
