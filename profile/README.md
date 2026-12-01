@@ -6,7 +6,7 @@ O LusíadasCraft é um projeto português de Minecraft focado no desenvolvimento
 
 ## O nosso desenvolvimento
 
-![Repositórios: 25 · Públicos: 6 · Privados: 19 · Total de commits: 2 350 · Commits nos últimos 30 dias: 271 · Projetos ativos: 13 · Contribuidores: 69 · Linhas totais: 1 366 870](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/estatisticas.svg?v=4b94a30a7ff9)
+![Repositórios: 25 · Públicos: 6 · Privados: 19 · Total de commits: 2 350 · Commits nos últimos 30 dias: 271 · Projetos ativos: 13 · Contribuidores: 68 · Linhas totais: 1 366 870](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/estatisticas.svg?v=479b7033d10e)
 
 ## Atividade de desenvolvimento
 
@@ -16,7 +16,7 @@ O LusíadasCraft é um projeto português de Minecraft focado no desenvolvimento
 
 | Projeto | Último commit (UTC) | Total de commits | Linhas totais | Contribuidores |
 | :--- | :---: | ---: | ---: | :--- |
-| **LusoCore** | 01/12/2026 12:20 | 255 | 187 209 | **2** · [ImRafo](https://github.com/ImRafo), [lusiadas-craft](https://github.com/lusiadas-craft) |
+| **LusoCore** | 01/12/2026 12:20 | 255 | 187 209 | **1** · [ImRafo](https://github.com/ImRafo) |
 | **LusoPlots** | 29/11/2026 12:31 | 180 | 42 371 | **2** · [ImRafo](https://github.com/ImRafo), [LExtremeTY12](https://github.com/LExtremeTY12) |
 | **LusoIlhas** | 25/11/2026 20:58 | 10 | 26 474 | **1** · [LExtremeTY12](https://github.com/LExtremeTY12) |
 
