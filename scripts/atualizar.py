@@ -185,7 +185,7 @@ def scan(repo, reader, full=True):
             ident = ('email', raw['email'].strip().casefold())
         else:
             ident = None
-        if login.casfold() == 'lusiadas-craft':
+        if login.casefold() == 'lusiadas-craft':
             ident = None
         if ident:
             result['authors'][ident] = login
@@ -375,7 +375,7 @@ if __name__ == '__main__':
     except urllib.error.HTTPError as error:
         print(f'Erro da API do GitHub: HTTP {error.code}. Verifica o acesso e os limites da API.', file=sys.stderr)
         sys.exit(1)
-    except Exception:
+    except Exception as error:
         import traceback
         print(f'Erro: {type(error).__name__}', file=sys.stderr)
         for frame in traceback.extract_tb(error.__traceback__):
