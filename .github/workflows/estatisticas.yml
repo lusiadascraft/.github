@@ -1,0 +1,38 @@
+name: Atualizar estatísticas
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: estatisticas-perfil
+  cancel-in-progress: false
+jobs:
+  atualizar:
+    if: github.repository == 'lusiadascraft/.github' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Obter ficheiros
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Instalar contador de linhas
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq cloc
+      - name: Validar script
+        run: python3 -m unittest discover -s tests
+      - name: Gerar estatísticas
+        env:
+          TOKEN_LEITURA: ${{ secrets.TOKEN_LEITURA }}
+          PROJETOS_PRIVADOS: ${{ secrets.PROJETOS_PRIVADOS }}
+        run: python3 scripts/atualizar.py
+      - name: Publicar alterações
+        run: |
+          git add -- profile/README.md profile/atividade.svg
+          if git diff --cached --quiet; then
+            echo 'Sem alterações.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'docs: atualizar estatísticas de desenvolvimento' --quiet
+          git push --quiet
