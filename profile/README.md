@@ -6,7 +6,7 @@ O LusíadasCraft é um projeto português de Minecraft focado no desenvolvimento
 
 ## O nosso desenvolvimento
 
-![Repositórios: 25 · Públicos: 6 · Privados: 19 · Total de commits: 2 387 · Commits nos últimos 30 dias: 305 · Projetos ativos: 13 · Contribuidores: 68 · Linhas totais: 1 371 405](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/estatisticas.svg?v=fab2f44ebd88)
+![Repositórios: 25 · Públicos: 6 · Privados: 19 · Total de commits: 2 387 · Commits nos últimos 30 dias: 304 · Projetos ativos: 13 · Contribuidores: 68 · Linhas totais: 1 371 405](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/estatisticas.svg?v=66fd0e108908)
 
 ## Atividade de desenvolvimento
 
