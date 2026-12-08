@@ -4,15 +4,15 @@
 <text x="24" y="29" fill="#8b949e" font-size="12">9 linguagens</text>
 <defs><clipPath id="bar"><rect x="24" y="43" width="792" height="15" rx="7.5"/></clipPath></defs>
 <g clip-path="url(#bar)">
-<rect x="24.00000" y="43" width="775.86686" height="15" fill="#b07219"><title>Java: 97.96%</title></rect>
-<rect x="799.86686" y="43" width="12.31932" height="15" fill="#A97BFF"><title>Kotlin: 1.56%</title></rect>
-<rect x="812.18619" y="43" width="2.38593" height="15" fill="#dea584"><title>Rust: 0.30%</title></rect>
-<rect x="814.57212" y="43" width="0.38850" height="15" fill="#58a6ff"><title>Slint: 0.05%</title></rect>
-<rect x="814.96062" y="43" width="0.32505" height="15" fill="#e34c26"><title>HTML: 0.04%</title></rect>
-<rect x="815.28567" y="43" width="0.28966" height="15" fill="#3572A5"><title>Python: 0.04%</title></rect>
-<rect x="815.57533" y="43" width="0.20914" height="15" fill="#89e051"><title>Shell: 0.03%</title></rect>
-<rect x="815.78448" y="43" width="0.15710" height="15" fill="#C1F12E"><title>Batchfile: 0.02%</title></rect>
-<rect x="815.94157" y="43" width="0.05843" height="15" fill="#5391fe"><title>PowerShell: 0.01%</title></rect>
+<rect x="24.00000" y="43" width="775.85799" height="15" fill="#b07219"><title>Java: 97.96%</title></rect>
+<rect x="799.85799" y="43" width="12.32610" height="15" fill="#A97BFF"><title>Kotlin: 1.56%</title></rect>
+<rect x="812.18409" y="43" width="2.38725" height="15" fill="#dea584"><title>Rust: 0.30%</title></rect>
+<rect x="814.57133" y="43" width="0.38871" height="15" fill="#58a6ff"><title>Slint: 0.05%</title></rect>
+<rect x="814.96005" y="43" width="0.32523" height="15" fill="#e34c26"><title>HTML: 0.04%</title></rect>
+<rect x="815.28528" y="43" width="0.28982" height="15" fill="#3572A5"><title>Python: 0.04%</title></rect>
+<rect x="815.57510" y="43" width="0.20926" height="15" fill="#89e051"><title>Shell: 0.03%</title></rect>
+<rect x="815.78436" y="43" width="0.15718" height="15" fill="#C1F12E"><title>Batchfile: 0.02%</title></rect>
+<rect x="815.94154" y="43" width="0.05846" height="15" fill="#5391fe"><title>PowerShell: 0.01%</title></rect>
 </g>
 <circle cx="29" cy="81" r="5" fill="#b07219"/>
 <text x="41" y="85" font-size="12" font-weight="600" fill="#e6edf3">Java<title>Java</title></text>

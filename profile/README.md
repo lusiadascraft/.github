@@ -6,23 +6,23 @@ O LusíadasCraft é um projeto português de Minecraft focado no desenvolvimento
 
 ## O nosso desenvolvimento
 
-![Repositórios: 25 · Públicos: 6 · Privados: 19 · Total de commits: 2 387 · Commits nos últimos 30 dias: 281 · Projetos ativos: 8 · Contribuidores: 68 · Linhas totais: 1 371 405](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/estatisticas.svg?v=6f6a1014c7ea)
+![Repositórios: 25 · Públicos: 6 · Privados: 19 · Total de commits: 2 408 · Commits nos últimos 30 dias: 302 · Projetos ativos: 8 · Contribuidores: 68 · Linhas totais: 1 371 024](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/estatisticas.svg?v=d544c5d311bc)
 
 ## Atividade de desenvolvimento
 
-![Atividade de desenvolvimento nos últimos 365 dias](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/atividade.svg?v=bfb58807e655)
+![Atividade de desenvolvimento nos últimos 365 dias](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/atividade.svg?v=febf8944b78c)
 
 ## Projetos atualizados recentemente
 
 | Projeto | Último commit (UTC) | Total de commits | Linhas totais | Contribuidores |
 | :--- | :---: | ---: | ---: | :--- |
-| **LusoCore** | 05/12/2026 15:14 | 291 | 191 744 | **1** · [ImRafo](https://github.com/ImRafo) |
+| **LusoCore** | 08/12/2026 11:04 | 312 | 191 363 | **1** · [ImRafo](https://github.com/ImRafo) |
 | **Vouchers** | 01/12/2026 21:01 | 14 | 163 399 | **2** · github-actions&#91;bot&#93;, [ImRafo](https://github.com/ImRafo) |
 | **LusoPlots** | 29/11/2026 12:31 | 180 | 42 371 | **2** · [ImRafo](https://github.com/ImRafo), [LExtremeTY12](https://github.com/LExtremeTY12) |
 
 ## Linguagens de programação
 
-![Distribuição das linguagens de programação](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/linguagens.svg?v=577b6f71247c)
+![Distribuição das linguagens de programação](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/linguagens.svg?v=fb0304fe06e2)
 
 ## Ligações
 
