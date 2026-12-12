@@ -4,10 +4,10 @@
 <text x="24" y="29" fill="#8b949e" font-size="12">9 linguagens</text>
 <defs><clipPath id="bar"><rect x="24" y="43" width="792" height="15" rx="7.5"/></clipPath></defs>
 <g clip-path="url(#bar)">
-<rect x="24.00000" y="43" width="775.95961" height="15" fill="#b07219"><title>Java: 97.97%</title></rect>
-<rect x="799.95961" y="43" width="12.24850" height="15" fill="#A97BFF"><title>Kotlin: 1.55%</title></rect>
-<rect x="812.20811" y="43" width="2.37222" height="15" fill="#dea584"><title>Rust: 0.30%</title></rect>
-<rect x="814.58033" y="43" width="0.38626" height="15" fill="#58a6ff"><title>Slint: 0.05%</title></rect>
+<rect x="24.00000" y="43" width="775.95958" height="15" fill="#b07219"><title>Java: 97.97%</title></rect>
+<rect x="799.95958" y="43" width="12.24852" height="15" fill="#A97BFF"><title>Kotlin: 1.55%</title></rect>
+<rect x="812.20810" y="43" width="2.37222" height="15" fill="#dea584"><title>Rust: 0.30%</title></rect>
+<rect x="814.58033" y="43" width="0.38627" height="15" fill="#58a6ff"><title>Slint: 0.05%</title></rect>
 <rect x="814.96659" y="43" width="0.32319" height="15" fill="#e34c26"><title>HTML: 0.04%</title></rect>
 <rect x="815.28978" y="43" width="0.28800" height="15" fill="#3572A5"><title>Python: 0.04%</title></rect>
 <rect x="815.57777" y="43" width="0.20794" height="15" fill="#89e051"><title>Shell: 0.03%</title></rect>
