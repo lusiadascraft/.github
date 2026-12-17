@@ -6,23 +6,23 @@ O LusíadasCraft é um projeto português de Minecraft focado no desenvolvimento
 
 ## O nosso desenvolvimento
 
-![Repositórios: 25 · Públicos: 6 · Privados: 19 · Total de commits: 2 504 · Commits nos últimos 30 dias: 390 · Projetos ativos: 6 · Contribuidores: 68 · Linhas totais: 1 388 246](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/estatisticas.svg?v=ca4e85032027)
+![Repositórios: 25 · Públicos: 6 · Privados: 19 · Total de commits: 2 511 · Commits nos últimos 30 dias: 397 · Projetos ativos: 6 · Contribuidores: 68 · Linhas totais: 1 396 461](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/estatisticas.svg?v=1cab0b4bbe41)
 
 ## Atividade de desenvolvimento
 
-![Atividade de desenvolvimento nos últimos 365 dias](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/atividade.svg?v=39cd6f808cdb)
+![Atividade de desenvolvimento nos últimos 365 dias](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/atividade.svg?v=79937eb4b15e)
 
 ## Projetos atualizados recentemente
 
 | Projeto | Último commit (UTC) | Total de commits | Linhas totais | Contribuidores |
 | :--- | :---: | ---: | ---: | :--- |
-| **LusoCore-Addon** | 17/12/2026 00:26 | 74 | 200 968 | **1** · [LExtremeTY12](https://github.com/LExtremeTY12) |
+| **LusoIlhas** | 17/12/2026 14:20 | 13 | 33 833 | **1** · [LExtremeTY12](https://github.com/LExtremeTY12) |
+| **LusoCore-Addon** | 17/12/2026 10:49 | 78 | 201 824 | **1** · [LExtremeTY12](https://github.com/LExtremeTY12) |
 | **LusoPlots** | 12/12/2026 10:29 | 196 | 43 266 | **2** · [ImRafo](https://github.com/ImRafo), [LExtremeTY12](https://github.com/LExtremeTY12) |
-| **LusoCore** | 11/12/2026 16:38 | 360 | 194 035 | **1** · [ImRafo](https://github.com/ImRafo) |
 
 ## Linguagens de programação
 
-![Distribuição das linguagens de programação](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/linguagens.svg?v=2a16e2506543)
+![Distribuição das linguagens de programação](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/linguagens.svg?v=f0f72029fcf3)
 
 ## Ligações
 
