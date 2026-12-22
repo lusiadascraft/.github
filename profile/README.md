@@ -6,23 +6,23 @@ O LusíadasCraft é um projeto português de Minecraft focado no desenvolvimento
 
 ## O nosso desenvolvimento
 
-![Repositórios: 25 · Públicos: 6 · Privados: 19 · Total de commits: 2 558 · Commits nos últimos 30 dias: 420 · Projetos ativos: 6 · Contribuidores: 68 · Linhas totais: 1 400 181](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/estatisticas.svg?v=c1986981d003)
+![Repositórios: 25 · Públicos: 6 · Privados: 19 · Total de commits: 2 565 · Commits nos últimos 30 dias: 427 · Projetos ativos: 7 · Contribuidores: 68 · Linhas totais: 1 401 042](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/estatisticas.svg?v=b3c5c03da88a)
 
 ## Atividade de desenvolvimento
 
-![Atividade de desenvolvimento nos últimos 365 dias](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/atividade.svg?v=a33cfdb8d771)
+![Atividade de desenvolvimento nos últimos 365 dias](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/atividade.svg?v=3248e4c24123)
 
 ## Projetos atualizados recentemente
 
 | Projeto | Último commit (UTC) | Total de commits | Linhas totais | Contribuidores |
 | :--- | :---: | ---: | ---: | :--- |
-| **LusoIlhas** | 21/12/2026 16:25 | 17 | 28 992 | **1** · [LExtremeTY12](https://github.com/LExtremeTY12) |
-| **LusoCore-Addon** | 21/12/2026 00:24 | 100 | 208 506 | **1** · [LExtremeTY12](https://github.com/LExtremeTY12) |
-| **LusoCore** | 20/12/2026 22:34 | 364 | 195 120 | **1** · [ImRafo](https://github.com/ImRafo) |
+| **LusoCore-Addon** | 22/12/2026 00:05 | 103 | 208 540 | **1** · [LExtremeTY12](https://github.com/LExtremeTY12) |
+| **LusoPlots** | 21/12/2026 22:17 | 216 | 44 611 | **2** · [ImRafo](https://github.com/ImRafo), [LExtremeTY12](https://github.com/LExtremeTY12) |
+| **AxMinions** | 21/12/2026 22:17 | 5 | 15 401 | **1** · [ImRafo](https://github.com/ImRafo) |
 
 ## Linguagens de programação
 
-![Distribuição das linguagens de programação](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/linguagens.svg?v=48f7ccd16f07)
+![Distribuição das linguagens de programação](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/linguagens.svg?v=062fef8c806a)
 
 ## Ligações
 
