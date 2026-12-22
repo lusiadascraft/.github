@@ -22,7 +22,7 @@ O LusíadasCraft é um projeto português de Minecraft focado no desenvolvimento
 
 ## Linguagens de programação
 
-![Distribuição das linguagens de programação](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/linguagens.svg?v=062fef8c806a)
+![Distribuição das linguagens de programação](https://raw.githubusercontent.com/lusiadascraft/.github/HEAD/profile/linguagens.svg?v=7968c00e9cd3)
 
 ## Ligações
 
